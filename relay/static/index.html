@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Relay Desk, a voice-enabled HR and IT helpdesk with cited answers.">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/relay.png" type="image/png">
+<script src="/static/app.js" defer></script>
+<title>Relay Desk — Employee helpdesk</title>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="Desk controls">
+    <a class="brand" href="/" aria-label="Relay Desk home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Relay<span class="brand-accent">.</span></span></a>
+    <div class="rail-main">
+      <p class="rail-label">WORKSPACE</p>
+      <button id="reset" class="rail-button selected" type="button"><span aria-hidden="true">✦</span> Employee helpdesk</button>
+      <p class="rail-label examples-label">TRY AN EXAMPLE</p>
+      <button class="rail-button preset" data-prompt="How do I set up the VPN?" type="button"><span aria-hidden="true">↗</span> Configure the VPN</button>
+      <button class="rail-button preset" data-prompt="How many leave days does E102 have left?" type="button"><span aria-hidden="true">↗</span> Check leave balance</button>
+      <button class="rail-button preset" data-prompt="Create an IT ticket for VPN error 809 on Windows." type="button"><span aria-hidden="true">↗</span> Open an IT ticket</button>
+    </div>
+    <div class="profile">
+      <div class="profile-icon" aria-hidden="true">E</div>
+      <div><label for="employee">Demo identity</label>
+        <select id="employee" aria-label="Switch demo employee"><option>E102</option><option>E103</option></select>
+      </div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Employee helpdesk</span><span class="demo-label"><i></i>Synthetic demo</span></header>
+    <div class="workspace">
+      <section class="desk" aria-label="Conversation">
+        <div class="conversation" id="conversation" role="log" aria-label="Conversation messages" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="hero-mark" aria-hidden="true">✦</div>
+            <p class="eyebrow">HR &amp; IT HELPDESK</p>
+            <h1>How can I help?</h1>
+            <p class="intro">Ask about a company policy, check your leave balance, or get an IT issue into the right queue.</p>
+            <div class="suggestions">
+              <button class="suggestion preset" type="button" data-prompt="Can I carry unused annual leave into next year, and how many days do I have left?"><span>HR</span><strong>Check my leave</strong><small>Carryover and remaining days</small><b aria-hidden="true">↗</b></button>
+              <button class="suggestion preset" type="button" data-prompt="What should I do if I lose my company laptop?"><span>IT</span><strong>Report a lost laptop</strong><small>Read the incident policy</small><b aria-hidden="true">↗</b></button>
+            </div>
+          </div>
+        </div>
+        <div class="compose-area">
+          <div class="feedback" id="feedback" role="status" hidden></div>
+          <form id="composer">
+            <label class="sr" for="question">Your HR or IT question</label>
+            <textarea id="question" rows="1" maxlength="1200" placeholder="Ask an HR or IT question…" required></textarea>
+            <button type="button" id="mic" class="mic" aria-label="Record voice question" title="Record voice question"><span class="mic-icon" aria-hidden="true"></span></button>
+            <button id="send" class="send" type="submit" aria-label="Send question" title="Send question">↑</button>
+          </form>
+          <p class="foot">Voice uses local transcription and AI-generated speech.</p>
+        </div>
+      </section>
+      <aside class="evidence" aria-label="Answer evidence">
+        <div class="evidence-head"><span class="evidence-mark" aria-hidden="true">◎</span><div><h2>Answer evidence</h2><p>Sources and actions</p></div></div>
+        <div class="evidence-body">
+          <h3>Policy sources</h3>
+          <div id="sources"><p class="empty">Cited passages appear here after a policy question.</p></div>
+          <h3>Execution trace</h3>
+          <div id="trace"><p class="empty">The latest turn’s checks and tool calls appear here.</p></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>
