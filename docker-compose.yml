@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: relay
+      POSTGRES_USER: relay_admin
+      POSTGRES_PASSWORD: relay_demo_admin
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relay_admin -d relay"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://relay_app:relay_demo_pass@db:5432/relay
+      RELAY_SESSION_SECRET: ${RELAY_SESSION_SECRET:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      RELAY_LLM_MODEL: ${RELAY_LLM_MODEL:-gpt-4.1-mini}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 4s
+      retries: 15
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db:
